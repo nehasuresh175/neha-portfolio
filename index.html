@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Neha | UX Designer & Researcher</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --dark:#1a1f2e; --mid:#4a5568; --light:#f0f2f5; --white:#ffffff; --accent:#2563eb; --card:#f7f8fa; --border:#e2e8f0; }
+    html { scroll-behavior: smooth; }
+    body { font-family:'DM Sans',sans-serif; background:var(--white); color:var(--dark); line-height:1.6; overflow-x:hidden; }
+
+    nav { position:fixed; top:0; left:0; right:0; background:rgba(255,255,255,0.94); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); z-index:100; padding:0 6%; height:64px; display:flex; align-items:center; justify-content:space-between; }
+    .nav-logo { font-family:'DM Serif Display',serif; font-size:1.4rem; color:var(--dark); text-decoration:none; }
+    .nav-links { display:flex; gap:2rem; list-style:none; }
+    .nav-links a { text-decoration:none; color:var(--mid); font-size:0.9rem; font-weight:500; transition:color 0.2s; }
+    .nav-links a:hover { color:var(--accent); }
+
+    #hero { min-height:100vh; background:linear-gradient(135deg,#eef2ff 0%,#f7f8fa 60%,#e0eaff 100%); display:flex; align-items:center; justify-content:space-between; padding:80px 8% 60px; gap:4%; position:relative; }
+    .hero-text { flex:1; max-width:500px; }
+    .hero-text h1 { font-family:'DM Serif Display',serif; font-size:clamp(3rem,5.5vw,5rem); color:var(--dark); letter-spacing:-2px; line-height:1.05; margin-bottom:0.4rem; }
+    .hero-text .subtitle { font-size:1.2rem; color:var(--mid); margin-bottom:1.2rem; }
+    .hero-text p { font-size:0.98rem; color:#5a6a7e; line-height:1.75; margin-bottom:2rem; }
+    .hero-btns { display:flex; gap:1rem; flex-wrap:wrap; }
+    .btn-primary { background:var(--dark); color:#fff; padding:0.8rem 1.8rem; border-radius:8px; text-decoration:none; font-weight:600; font-size:0.93rem; transition:all 0.2s; }
+    .btn-primary:hover { background:#2d3748; transform:translateY(-2px); }
+    .btn-outline { background:transparent; color:var(--dark); padding:0.8rem 1.8rem; border-radius:8px; border:1.5px solid var(--dark); text-decoration:none; font-weight:600; font-size:0.93rem; transition:all 0.2s; }
+    .btn-outline:hover { background:var(--dark); color:#fff; transform:translateY(-2px); }
+    .hero-image img { width:320px; height:400px; object-fit:cover; object-position:top center; border-radius:20px; box-shadow:0 30px 70px rgba(26,31,46,0.18); display:block; }
+    .scroll-hint { position:absolute; bottom:2.5rem; left:50%; transform:translateX(-50%); color:var(--mid); animation:bounce 2s infinite; font-size:1.3rem; }
+    @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
+
+    section { padding:90px 8%; }
+    .section-title { font-family:'DM Serif Display',serif; font-size:clamp(2rem,3.5vw,2.8rem); color:var(--dark); margin-bottom:1.2rem; }
+
+    #about { background:var(--white); }
+    .about-text { max-width:760px; color:#4a5568; font-size:1rem; line-height:1.8; margin-bottom:1rem; }
+    .stats-row { display:flex; gap:1.2rem; margin-top:2.5rem; flex-wrap:wrap; }
+    .stat-card { background:var(--card); border-radius:12px; padding:1.5rem 2rem; flex:1; min-width:150px; }
+    .stat-card .num { font-family:'DM Serif Display',serif; font-size:2.2rem; color:var(--dark); }
+    .stat-card .label { font-size:0.85rem; color:var(--mid); font-weight:500; margin-top:0.25rem; }
+
+    #projects { background:var(--light); }
+    .projects-subtitle { color:var(--mid); margin-bottom:2.5rem; font-size:0.92rem; }
+    .projects-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:1.4rem; }
+    .project-card { background:var(--white); border-radius:16px; overflow:hidden; box-shadow:0 2px 10px rgba(0,0,0,0.06); transition:transform 0.25s,box-shadow 0.25s; text-decoration:none; color:inherit; display:block; }
+    .project-card:hover { transform:translateY(-5px); box-shadow:0 16px 40px rgba(0,0,0,0.12); }
+    .project-thumb { height:170px; position:relative; }
+    .ext-icon { position:absolute; top:12px; right:12px; width:32px; height:32px; background:white; border-radius:50%; display:flex; align-items:center; justify-content:center; opacity:0; transition:opacity 0.2s; }
+    .project-card:hover .ext-icon { opacity:1; }
+    .project-body { padding:1.3rem; }
+    .project-body h3 { font-size:1.05rem; font-weight:600; margin-bottom:0.45rem; }
+    .project-body h3.linked { color:var(--accent); }
+    .project-body p { font-size:0.86rem; color:var(--mid); line-height:1.6; margin-bottom:0.9rem; }
+    .tags { display:flex; flex-wrap:wrap; gap:0.35rem; }
+    .tag { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:0.22rem 0.65rem; font-size:0.76rem; color:var(--mid); font-weight:500; }
+
+    #experience { background:var(--white); }
+    .timeline { max-width:800px; }
+    .timeline-item { display:flex; gap:1.4rem; margin-bottom:2.8rem; }
+    .timeline-dot { flex-shrink:0; width:13px; height:13px; border-radius:50%; background:var(--accent); margin-top:6px; }
+    .timeline-content h3 { font-size:1.1rem; font-weight:700; margin-bottom:0.3rem; }
+    .timeline-meta { display:flex; align-items:center; gap:0.4rem; font-size:0.86rem; color:var(--mid); margin-bottom:0.8rem; }
+    .timeline-content ul { padding-left:1rem; }
+    .timeline-content li { font-size:0.91rem; color:#4a5568; margin-bottom:0.4rem; line-height:1.6; }
+
+    #skills { background:var(--light); }
+    .skills-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:1.3rem; margin-top:0.5rem; }
+    .skill-group { background:var(--white); border-radius:14px; padding:1.4rem; }
+    .skill-group h4 { font-size:0.78rem; text-transform:uppercase; letter-spacing:1.2px; color:var(--accent); font-weight:600; margin-bottom:0.85rem; }
+    .skill-pills { display:flex; flex-wrap:wrap; gap:0.4rem; }
+    .skill-pill { background:var(--card); border-radius:20px; padding:0.28rem 0.75rem; font-size:0.8rem; color:var(--dark); font-weight:500; }
+
+    #contact { background:var(--dark); color:#fff; text-align:center; }
+    #contact .section-title { color:#fff; }
+    #contact p { color:#a0aec0; margin-bottom:2.5rem; }
+    .contact-links { display:flex; justify-content:center; gap:1rem; flex-wrap:wrap; }
+    .contact-link { background:rgba(255,255,255,0.1); color:#fff; padding:0.72rem 1.5rem; border-radius:8px; text-decoration:none; font-weight:500; font-size:0.9rem; border:1px solid rgba(255,255,255,0.15); transition:background 0.2s; }
+    .contact-link:hover { background:rgba(255,255,255,0.2); }
+    footer { background:#111827; color:#6b7280; text-align:center; padding:1.4rem; font-size:0.8rem; }
+
+    .fade-in { opacity:0; transform:translateY(22px); transition:opacity 0.6s ease,transform 0.6s ease; }
+    .fade-in.visible { opacity:1; transform:translateY(0); }
+
+    @media(max-width:768px) {
+      #hero { flex-direction:column-reverse; padding:100px 6% 60px; text-align:center; gap:2rem; }
+      .hero-btns { justify-content:center; }
+      .hero-image img { width:220px; height:280px; }
+      section { padding:60px 6%; }
+      .nav-links { display:none; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#hero" class="nav-logo">Neha</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="hero-text">
+    <h1>NEHA</h1>
+    <p class="subtitle">Aspiring UX Designer &amp; Researcher</p>
+    <p>Product &amp; UX Designer with hands-on experience conducting usability studies, user flow analysis, and prototype testing to inform product decisions.</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-primary">View Projects</a>
+      <a href="#contact" class="btn-outline">Get In Touch</a>
+    </div>
+  </div>
+  <div class="hero-image">
+    <img src="neha.jpg" alt="Neha — UX Designer &amp; Researcher"/>
+  </div>
+  <div class="scroll-hint">↓</div>
+</section>
+
+<section id="about">
+  <h2 class="section-title fade-in">About Me</h2>
+  <p class="about-text fade-in">I'm a Product &amp; UX Designer with hands-on experience conducting usability studies, user flow analysis, and prototype testing to inform product decisions. Skilled in Figma-based high-fidelity design, qualitative research methods, and mixed-methods UX strategy.</p>
+  <p class="about-text fade-in">I have a proven ability to synthesize user insights into actionable design frameworks across web and IoT products. Currently pursuing B.Tech in Information Technology at Knowledge Institute of Technology, Salem.</p>
+  <div class="stats-row fade-in">
+    <div class="stat-card"><div class="num">5+</div><div class="label">Projects Completed</div></div>
+    <div class="stat-card"><div class="num">2</div><div class="label">Internships</div></div>
+    <div class="stat-card"><div class="num">5+</div><div class="label">Certifications</div></div>
+    <div class="stat-card"><div class="num">1</div><div class="label">Best Paper Award</div></div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2 class="section-title fade-in">Featured Projects</h2>
+  <p class="projects-subtitle fade-in">Click on any project to view details</p>
+  <div class="projects-grid fade-in">
+    <a href="#" class="project-card">
+      <div class="project-thumb" style="background:linear-gradient(135deg,#f97316,#ef4444)"><div class="ext-icon">↗</div></div>
+      <div class="project-body"><h3>Gym Website</h3><p>Modern gym homepage design with engaging visuals and intuitive navigation for fitness enthusiasts.</p><div class="tags"><span class="tag">Figma</span><span class="tag">UI/UX</span><span class="tag">Web Design</span></div></div>
+    </a>
+    <a href="#" class="project-card">
+      <div class="project-thumb" style="background:linear-gradient(135deg,#2563eb,#06b6d4)"><div class="ext-icon">↗</div></div>
+      <div class="project-body"><h3 class="linked">CampusFee</h3><p>Student fee payment system with full UX flow from user research to high-fidelity prototype with database integration.</p><div class="tags"><span class="tag">Figma</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JS</span><span class="tag">MySQL</span></div></div>
+    </a>
+    <a href="#" class="project-card">
+      <div class="project-thumb" style="background:linear-gradient(135deg,#ec4899,#f43f5e)"><div class="ext-icon">↗</div></div>
+      <div class="project-body"><h3>Vogue Makeup Landing Page</h3><p>Luxury brand landing page with refined typography and consistent visual storytelling.</p><div class="tags"><span class="tag">Figma</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JS</span></div></div>
+    </a>
+    <a href="#" class="project-card">
+      <div class="project-thumb" style="background:linear-gradient(135deg,#1e293b,#334155)"><div class="ext-icon">↗</div></div>
+      <div class="project-body"><h3>Health Care Plus</h3><p>Accessibility-focused hospital platform with inclusive design principles and optimized information architecture.</p><div class="tags"><span class="tag">Figma</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JS</span></div></div>
+    </a>
+    <a href="#" class="project-card">
+      <div class="project-thumb" style="background:linear-gradient(135deg,#10b981,#059669)"><div class="ext-icon">↗</div></div>
+      <div class="project-body"><h3>Rolex Watch Landing Page</h3><p>Premium product landing page with luxury visual language and smooth interactive elements.</p><div class="tags"><span class="tag">Figma</span><span class="tag">HTML</span><span class="tag">CSS</span></div></div>
+    </a>
+  </div>
+</section>
+
+<section id="experience">
+  <h2 class="section-title fade-in">Experience</h2>
+  <div class="timeline">
+    <div class="timeline-item fade-in">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h3>UX Researcher Intern</h3>
+        <div class="timeline-meta"><span>🏢</span><span>Techno Hacks Solution</span><span>•</span><span>Dec 2025 – Jan 2026</span></div>
+        <ul>
+          <li>Planned and executed end-to-end usability studies on login and onboarding flows; synthesized qualitative findings into prioritized insight reports that directly informed 3 navigation redesigns.</li>
+          <li>Conducted heuristic evaluations and cognitive walkthrough sessions, identifying friction points and reducing perceived cognitive load for first-time users.</li>
+          <li>Translated research insights into low- and high-fidelity wireframes; collaborated with engineers during design handoff to ensure recommendations were implemented accurately.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="timeline-item fade-in">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h3>UX Researcher Intern</h3>
+        <div class="timeline-meta"><span>🏢</span><span>Code Tech Solution</span><span>•</span><span>Oct – Nov 2025</span></div>
+        <ul>
+          <li>Led prototype usability testing sessions (moderated and unmoderated); documented user behaviors and synthesized findings to surface key friction points.</li>
+          <li>Conducted user flow analysis and task-completion studies to validate design hypotheses; presented findings to stakeholders with actionable recommendations.</li>
+          <li>Applied mixed-methods approach combining qualitative interview insights with usability metrics to improve visual hierarchy and information architecture.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <h2 class="section-title fade-in">Skills &amp; Tools</h2>
+  <div class="skills-grid fade-in">
+    <div class="skill-group"><h4>Research Methods</h4><div class="skill-pills"><span class="skill-pill">Usability Testing</span><span class="skill-pill">User Interviews</span><span class="skill-pill">Contextual Inquiry</span><span class="skill-pill">Prototype Testing</span><span class="skill-pill">Heuristic Evaluation</span><span class="skill-pill">Affinity Mapping</span><span class="skill-pill">Survey Design</span></div></div>
+    <div class="skill-group"><h4>Design & Prototyping</h4><div class="skill-pills"><span class="skill-pill">Figma</span><span class="skill-pill">Wireframing</span><span class="skill-pill">High-Fidelity Prototyping</span><span class="skill-pill">Design Systems</span><span class="skill-pill">Canva</span></div></div>
+    <div class="skill-group"><h4>Technical</h4><div class="skill-pills"><span class="skill-pill">HTML</span><span class="skill-pill">CSS</span><span class="skill-pill">JavaScript</span><span class="skill-pill">Python</span><span class="skill-pill">MySQL</span><span class="skill-pill">GitHub</span></div></div>
+    <div class="skill-group"><h4>Certifications</h4><div class="skill-pills"><span class="skill-pill">Oracle OCI</span><span class="skill-pill">Walmart Forage</span><span class="skill-pill">Tata GenAI</span><span class="skill-pill">Deloitte Tech</span><span class="skill-pill">Innovation Ambassador</span></div></div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2 class="section-title">Let's Connect</h2>
+  <p>Open to UX Research internships and full-time opportunities. Feel free to reach out!</p>
+  <div class="contact-links">
+    <a href="mailto:2k23it35@kiot.ac.in" class="contact-link">✉ Email Me</a>
+    <a href="https://www.linkedin.com/in/neha-gopi-sure-kumar" target="_blank" class="contact-link">🔗 LinkedIn</a>
+    <a href="tel:+918760048452" class="contact-link">📞 +91 8760048452</a>
+  </div>
+</section>
+
+<footer><p>© 2026 Neha · UX Designer &amp; Researcher</p></footer>
+
+<script>
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
